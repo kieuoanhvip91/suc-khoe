@@ -35,6 +35,10 @@ details ul{margin:2px 0;padding-left:20px}
 .warn{border-left:4px solid var(--r);background:#fff5f2}
 .note{font-size:13px;color:var(--m)}
 h2{font-size:17px;color:var(--n);margin:16px 0 4px}
+.fast{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.fast div{background:#fff;border-radius:12px;padding:8px 6px;text-align:center;box-shadow:0 1px 3px #0001;font-size:13px;line-height:1.3}
+.fast b{display:block;font-size:26px;color:var(--r)}.fast i{display:block;font-style:normal;font-weight:600;color:var(--n)}
+.fast .t{background:var(--r);color:#fff}.fast .t b,.fast .t i{color:#fff}
 </style></head><body>
 <header><img src="icon-180.png" alt=""><h1>Sức khoẻ nhà mình · Ocean Park</h1></header>
 <main id="app"></main>
@@ -61,7 +65,7 @@ const LOC=[["all","Tất cả"],["cc","Cấp cứu 24/7"],["dq","Đột quỵ"],
 
 // Nội dung: [tiêu đề, {mục: [ý]}, cảnh báo?]
 const BENH=[
-["🧠 Đột quỵ (tai biến mạch máu não)",{"Nhận biết nhanh – BE FAST":["B (Balance): đột ngột mất thăng bằng, chóng mặt, đi loạng choạng","E (Eyes): mờ/mất thị lực 1 hoặc 2 mắt","F (Face): méo miệng, nhân trung lệch khi cười","A (Arm): yếu/tê 1 tay hoặc 1 chân, giơ 2 tay lên 1 tay rơi xuống","S (Speech): nói khó, nói ngọng, không hiểu lời","T (Time): GỌI 115 NGAY, ghi lại giờ bắt đầu triệu chứng"],"Làm ngay":["Gọi 115, nói rõ “nghi đột quỵ”","Để nằm nghiêng an toàn, đầu cao ~30°, nới lỏng quần áo","Ghi giờ phát hiện/giờ cuối cùng còn bình thường — quyết định được dùng thuốc tiêu huyết khối (tốt nhất trong 4,5 giờ đầu)","Đưa tới viện có đơn vị đột quỵ: Đức Giang, Tâm Anh, Thanh Nhàn, Bạch Mai, Vinmec Times City"],"TUYỆT ĐỐI KHÔNG":["Không cạo gió, chích máu đầu ngón tay, bấm huyệt","Không cho ăn uống, uống thuốc (kể cả An cung, thuốc hạ áp)","Không chờ “xem có đỡ không” — triệu chứng thoáng qua (TIA) vẫn phải đi viện"],"Phòng ngừa":["Kiểm soát huyết áp < 130/80 (theo chỉ định bác sĩ)","Bỏ thuốc lá, hạn chế rượu bia, ăn nhạt","Kiểm soát tiểu đường, mỡ máu; tầm soát rung nhĩ ở người > 65 tuổi","Mùa lạnh: giữ ấm, không tắm khuya, không ra gió đột ngột"]},1],
+["🧠 Đột quỵ",{"":["Xem đầy đủ ở tab 🧠 Đột quỵ (dấu hiệu, xử trí, phòng tránh)"]},1],
 ["❤️ Nhồi máu cơ tim",{"Dấu hiệu":["Đau/thắt/nặng ngực giữa > 20 phút, lan tay trái, hàm, lưng","Vã mồ hôi, khó thở, buồn nôn, choáng","Người già, tiểu đường: có thể chỉ mệt lả, khó thở, đau thượng vị"],"Làm ngay":["Gọi 115, cho ngồi nghỉ tư thế nửa nằm","Nếu ngừng thở, không bắt được mạch: ép tim 100–120 lần/phút giữa ngực đến khi có người hỗ trợ"]},1],
 ["🩸 Tăng huyết áp",{"Biết gì":["Huyết áp ≥ 140/90 nhiều lần là tăng huyết áp; thường không triệu chứng","Đo đúng: ngồi nghỉ 5 phút, tay ngang tim, đo 2 lần cách 1 phút"],"Khi nào đi viện ngay":["HA ≥ 180/110 kèm đau đầu dữ dội, đau ngực, khó thở, nhìn mờ, yếu tay chân"],"Duy trì":["Uống thuốc đều, không tự ngừng khi thấy HA bình thường","Muối < 5 g/ngày, vận động 30 phút/ngày"]}],
 ["🍬 Tiểu đường – hạ đường huyết",{"Hạ đường huyết":["Run, vã mồ hôi, đói cồn cào, lú lẫn","Còn tỉnh: cho 15 g đường nhanh (3 viên đường/½ cốc nước ngọt), 15 phút sau đo lại","Lơ mơ, không nuốt được: KHÔNG đổ vào miệng, gọi 115"],"Tăng đường huyết":["Khát nhiều, tiểu nhiều, mệt, hơi thở mùi trái cây → đi viện"]}],
@@ -85,7 +89,7 @@ const TRE=[
 ["🥦 Dinh dưỡng – giấc ngủ – màn hình",{"":["Bú mẹ hoàn toàn 6 tháng đầu, ăn dặm từ tháng thứ 6","Ngủ: 1–2 tuổi 11–14 giờ; 3–5 tuổi 10–13 giờ; 6–12 tuổi 9–12 giờ/ngày","Màn hình: < 2 tuổi tránh; 2–5 tuổi ≤ 1 giờ/ngày có người lớn xem cùng","Khám định kỳ, đo chiều cao cân nặng 3–6 tháng/lần"]}]];
 
 const GIA=[
-["🚨 Dấu hiệu phải đi viện NGAY",{"":["Dấu hiệu đột quỵ BE FAST (xem tab Bệnh)","Đau ngực, khó thở, ngất","Lú lẫn đột ngột (có thể do nhiễm trùng, hạ đường huyết, mất nước)","Ngã đập đầu khi đang uống thuốc chống đông","Sốt kèm mệt lả, ăn uống kém hẳn"]},1],
+["🚨 Dấu hiệu phải đi viện NGAY",{"":["Dấu hiệu đột quỵ BE FAST (xem tab Đột quỵ)","Đau ngực, khó thở, ngất","Lú lẫn đột ngột (có thể do nhiễm trùng, hạ đường huyết, mất nước)","Ngã đập đầu khi đang uống thuốc chống đông","Sốt kèm mệt lả, ăn uống kém hẳn"]},1],
 ["🦯 Phòng té ngã",{"":["Đèn ngủ lối đi phòng ngủ–nhà vệ sinh; thảm chống trượt, tay vịn nhà tắm","Dép đế bám, không đi tất trơn; dọn dây điện, đồ trên sàn","Đứng dậy từ từ (ngồi 1 phút trước khi đứng) — tránh hạ huyết áp tư thế","Khám mắt mỗi năm; tập thăng bằng (dưỡng sinh, đi bộ)"],"Khi bị ngã":["Không vội đỡ dậy: hỏi đau ở đâu, có cử động được không","Nghi gãy xương hông (đau háng, chân ngắn/xoay ngoài), đập đầu: gọi 115"]}],
 ["💊 Quản lý thuốc",{"":["Hộp chia thuốc theo ngày/buổi; đặt báo thức","Danh sách thuốc đang dùng (tên, liều, giờ) chụp lưu điện thoại, mang khi đi khám","Không tự mua thêm thuốc giảm đau, thuốc ngủ, thuốc “bổ” không rõ nguồn","Rà soát toàn bộ thuốc với bác sĩ 6 tháng/lần"]}],
 ["🩺 Theo dõi định kỳ",{"Tại nhà":["Huyết áp sáng–tối, ghi sổ; đường huyết nếu tiểu đường","Cân nặng hàng tháng (sụt > 5% trong 6 tháng là bất thường)"],"Khám":["Khám tổng quát 6–12 tháng/lần: máu, mỡ máu, đường, chức năng gan thận","Mắt, răng, thính lực mỗi năm; đo loãng xương; tầm soát ung thư theo tuổi"]}],
@@ -95,6 +99,15 @@ const GIA=[
 ["❄️ Mùa lạnh",{"":["Giữ ấm đầu, cổ, ngực, bàn chân; mặc ấm khi dậy đêm đi vệ sinh","Không tắm khuya, tắm nước ấm ở phòng kín gió","Sáng dậy nằm vận động tay chân vài phút rồi mới ngồi dậy","Đây là mùa đột quỵ, nhồi máu cơ tim tăng cao"]}],
 ["📋 Thẻ thông tin khẩn cấp",{"Nên chuẩn bị sẵn":["Họ tên, năm sinh, nhóm máu, bệnh nền, dị ứng","Thuốc đang dùng; số thẻ BHYT/CCCD","Số người thân; bệnh viện hay khám","Dán cạnh tủ lạnh + chụp lưu điện thoại"]}]];
 
+
+// Nguồn: AHA/ASA (BE FAST, warning signs), WHO, World Stroke Organization, INTERSTROKE (Lancet 2016), Bộ Y tế VN, BV Bạch Mai.
+const DQ=[
+["⚠️ Dấu hiệu khác (đột ngột, thường 1 bên)",{"":["Tê, yếu, mất cảm giác nửa người (mặt, tay, chân cùng 1 bên)","Nhìn đôi, mất nửa thị trường (không thấy 1 bên)","Đau đầu dữ dội đột ngột, “đau nhất đời” — nghi xuất huyết não","Chóng mặt quay cuồng kèm nôn, nấc liên tục, đi không vững","Nói lắp, nói sai từ, không hiểu người khác nói","Nuốt sặc, nuốt khó","Lú lẫn, ngủ gà, co giật, hôn mê"]},1],
+["👥 Dễ bị bỏ sót",{"Phụ nữ":["Có thể chỉ mệt lả, buồn nôn, nấc, khó thở, lú lẫn, ngất — dễ nhầm “mệt, trúng gió”"],"Người trẻ":["Vẫn có thể đột quỵ (huyết áp cao, thuốc lá, ma tuý, bóc tách động mạch cổ sau chấn thương/vặn cổ)"],"Người già, tiểu đường":["Triệu chứng mờ nhạt: chỉ ngã, lơ mơ, nói ít hẳn, ăn uống kém"],"Đột quỵ sau gáy (tuần hoàn sau)":["Chóng mặt + nhìn đôi + nói ngọng + đi loạng choạng — FAST thường bỏ sót, nên nhớ thêm B và E"],"Lúc thức dậy":["Sáng dậy thấy yếu/méo miệng: tính giờ khởi phát = lúc cuối cùng còn bình thường (trước khi ngủ)"]}],
+["⏳ Cơn thoáng qua (TIA) – báo động đỏ",{"":["Triệu chứng như trên nhưng tự hết sau vài phút–vài giờ","Không phải “đã khỏi”: ~1/10 người bị đột quỵ thật trong 90 ngày, nhiều nhất 48 giờ đầu","Vẫn đi viện cấp cứu ngay trong ngày"]},1],
+["🚑 Làm ngay",{"":["Gọi 115, nói rõ “nghi đột quỵ” + giờ bắt đầu","Ghi giờ phát hiện / giờ cuối cùng còn bình thường — quyết định dùng thuốc tan cục máu đông (trong 4,5 giờ) và lấy huyết khối (có thể tới 24 giờ)","Đặt nằm nghiêng an toàn, đầu cao ~30°, nới quần áo; nôn thì nghiêng hẳn sang bên","Nếu ngừng thở, mất mạch: ép tim 100–120 lần/phút","Chuẩn bị: danh sách thuốc đang dùng (nhất là chống đông), BHYT/CCCD","Đến viện có đơn vị đột quỵ: Đức Giang, Tâm Anh, Thanh Nhàn, Bạch Mai, Vinmec Times City"]},1],
+["⛔ Tuyệt đối không",{"":["Không cạo gió, chích máu đầu ngón tay/dái tai, bấm huyệt","Không cho ăn uống bất cứ gì, không cho uống thuốc (An cung, aspirin, thuốc hạ áp) — có thể sặc hoặc làm xuất huyết nặng hơn","Không tự hạ huyết áp","Không chờ “xem có đỡ không”, không chờ con cái về mới đi","Không để người bệnh tự lái xe đi viện"]},1],
+["🛡️ Phòng tránh – 10 yếu tố gây ~90% đột quỵ",{"Kiểm soát":["Huyết áp: yếu tố số 1 — đo tại nhà, mục tiêu < 130/80 theo bác sĩ, uống thuốc đều, không tự ngừng","Rung nhĩ (tim đập không đều): bắt mạch/đo máy, người > 65 tuổi nên tầm soát; có rung nhĩ thì dùng chống đông theo bác sĩ","Tiểu đường, mỡ máu (LDL): xét nghiệm định kỳ, dùng thuốc nếu được chỉ định","Cân nặng, vòng bụng: nam < 90 cm, nữ < 80 cm"],"Lối sống":["Bỏ thuốc lá (kể cả thuốc lá điện tử, hút thụ động)","Hạn chế rượu bia; không uống nhiều trong 1 lần","Ăn nhạt (muối < 5 g/ngày), nhiều rau, cá, hạt; ít đồ chiên, chế biến sẵn","Vận động ≥ 150 phút/tuần (đi bộ nhanh 30 phút × 5 ngày)","Ngủ đủ 7–8 giờ; ngáy to, ngưng thở khi ngủ → khám","Giảm căng thẳng kéo dài"],"Mùa lạnh / thói quen":["Giữ ấm đầu, cổ, ngực; dậy đêm khoác áo","Không tắm khuya, tắm nước ấm phòng kín gió","Sáng thức dậy nằm vận động tay chân 1–2 phút rồi mới ngồi dậy","Không ra gió lạnh đột ngột sau khi ngủ dậy, uống rượu"],"Khám định kỳ":["Đo huyết áp ≥ 1 lần/năm từ 18 tuổi; > 40 tuổi xét nghiệm đường, mỡ máu hằng năm","Đã từng đột quỵ/TIA: uống thuốc phòng tái phát đúng hẹn — nguy cơ tái phát cao nhất năm đầu"]}]];
 const $=s=>document.querySelector(s);let tab="sos",loc="all",asc=true,me=null;
 const km=(a,b)=>{const r=Math.PI/180,d=Math.sin((b.lat-a.lat)*r/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lon-a.lon)*r/2)**2;return 12742*Math.asin(Math.sqrt(d))};
 const tel=n=>`<a class="tel" href="tel:${n.replace(/ /g,'')}">📞 ${n}</a>`;
@@ -107,7 +120,7 @@ sos:()=>`<a class="sos" href="tel:115">🚑 115<small>Cấp cứu – xe cứu t
 <a class="num" href="tel:112"><b>112</b>Cứu nạn</a><a class="num" href="tel:0869587705"><b style="font-size:16px">0869 587 705</b>Chống độc Bạch Mai</a></div>
 <div class="card"><b>Khi gọi 115, nói rõ:</b><ul><li>“Vinhomes Ocean Park <b>1</b>, xã Gia Lâm, Hà Nội” + phân khu, toà, cổng gần nhất (tên Hải Âu/Sao Biển/San Hô/Ngọc Trai trùng với OP2 ở Hưng Yên)</li><li>Người bệnh: tuổi, triệu chứng, giờ bắt đầu, còn tỉnh/thở không</li><li>Số điện thoại giữ máy; nhờ bảo vệ ra cổng đón xe, giữ thang máy</li><li>Tai nạn giao thông, có yếu tố an ninh: báo 113 rồi 115</li></ul></div>
 <h2>Đi đâu theo tình huống</h2>
-<div class="card warn"><b>🧠 Nghi đột quỵ / đau ngực</b><br>Gọi 115. Tự đi: <b>BV Đức Giang</b> (~9 km đường chim bay) hoặc <b>Tâm Anh</b>.<br>${tel("024 3652 3299")}${tel("1800 6858")}</div>
+<div class="card warn" onclick="tab='dq';scrollTo(0,0);draw()"><b>🧠 Nghi đột quỵ / đau ngực</b> <span class="note">› xem dấu hiệu</span><br>Gọi 115. Tự đi: <b>BV Đức Giang</b> (~9 km đường chim bay) hoặc <b>Tâm Anh</b>.<br>${tel("024 3652 3299")}${tel("1800 6858")}</div>
 <div class="card"><b>👶 Trẻ sốt cao, co giật ban đêm</b><br><b>Vinmec Ocean Park 2</b> (cấp cứu nhi, ~7 km) hoặc <b>BV Gia Lâm</b>.<br>${tel("024 3975 1800")}${tel("0968 059 536")}</div>
 <div class="card"><b>🩹 Vết thương cần khâu, tai nạn nhẹ</b><br><b>BV Đa khoa Gia Lâm</b> — gần nhất (~2 km), cấp cứu 24/7, BHYT.<br>${tel("0968 059 536")}</div>
 <div class="card"><b>☠️ Uống nhầm thuốc/hoá chất</b><br>Gọi Chống độc Bạch Mai để được hướng dẫn; mang vỏ chai khi đi viện. Không tự gây nôn.<br>${tel("0869 587 705")}</div>
@@ -117,8 +130,12 @@ return `<div class="chips">${LOC.map(([k,t])=>`<button class="${loc==k?'on':''}"
 <div class="chips"><button onclick="asc=!asc;draw()">${asc?"↑ Gần → xa":"↓ Xa → gần"}</button><button class="${me?'on':''}" onclick="gps()">📍 ${me?"Theo vị trí hiện tại":"Dùng vị trí của tôi"}</button></div>
 <p class="note">Tính từ ${me?"vị trí hiện tại":HOME.ten}, đường chim bay — đường đi thật dài hơn ~1,3 lần.</p>`+
 l.map(c=>`<div class="card"><span class="km">${c.d.toFixed(1)} km</span><b>${c.ten}</b><br><span class="tag">${LOAI[c.loai]}</span>${c.tag.map(t=>`<span class="tag ${TAG[t][1]}">${TAG[t][0]}</span>`).join("")}<br>📍 ${c.dc}<br>🕒 ${c.gio}${c.gc?`<br><span class="note">${c.gc}</span>`:""}<br>${c.tel.map(tel).join("")}${map(c)}</div>`).join("")+`<p class="note">Số điện thoại, giờ làm việc lấy từ trang chính thức (đối chiếu 12/2026) — gọi xác nhận trước khi đi.</p>`},
+dq:()=>`<a class="sos" href="tel:115">🚑 Gọi 115<small>Nghi đột quỵ — mỗi phút ~1,9 triệu tế bào não chết</small></a>
+<h2>Nhận biết nhanh: BE FAST (đột ngột)</h2>
+<div class="fast"><div><b>B</b><i>Thăng bằng</i>Choáng, đi loạng choạng</div><div><b>E</b><i>Mắt</i>Mờ, mất, nhìn đôi</div><div><b>F</b><i>Mặt</i>Méo miệng khi cười</div><div><b>A</b><i>Tay chân</i>Yếu/tê 1 bên, giơ 2 tay 1 tay rơi</div><div><b>S</b><i>Lời nói</i>Ngọng, khó nói, không hiểu</div><div class="t"><b>T</b><i>Thời gian</i>Gọi 115, ghi giờ</div></div>
+<p class="note">Chỉ cần 1 dấu hiệu, kể cả đã tự hết, vẫn gọi 115.</p>`+acc(DQ),
 benh:()=>acc(BENH),tre:()=>acc(TRE),gia:()=>acc(GIA)};
-const TABS=[["sos","🚑","Cấp cứu"],["cs","🏥","Cơ sở y tế"],["benh","🩺","Bệnh"],["tre","👶","Trẻ nhỏ"],["gia","👵","Người già"]];
+const TABS=[["sos","🚑","Cấp cứu"],["cs","🏥","Cơ sở y tế"],["dq","🧠","Đột quỵ"],["benh","🩺","Bệnh"],["tre","👶","Trẻ nhỏ"],["gia","👵","Người già"]];
 function gps(){if(me){me=null;return draw()}navigator.geolocation.getCurrentPosition(p=>{me={lat:p.coords.latitude,lon:p.coords.longitude};draw()},()=>alert("Không lấy được vị trí — đang dùng Ocean Park 1"))}
 function draw(){$("#app").innerHTML=V[tab]();$("#nav").innerHTML=TABS.map(([k,i,t])=>`<button class="${tab==k?'on':''}" onclick="tab='${k}';scrollTo(0,0);draw()"><b>${i}</b>${t}</button>`).join("")}
 draw();
