@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sức khoẻ nhà mình</title>
+<meta name="apple-mobile-web-app-title" content="Sức khoẻ"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#1F4E5F">
+<link rel="icon" href="icon-180.png"><link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{--n:#1F4E5F;--r:#E4572E;--bg:#F4FAF8;--c:#fff;--m:#5b6b70}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 -apple-system,system-ui,sans-serif;background:var(--bg);color:#1d2b30;padding-bottom:84px}
+header{background:var(--n);color:#fff;padding:14px 16px calc(14px);display:flex;gap:10px;align-items:center;position:sticky;top:0;z-index:5}
+header img{width:34px;height:34px;border-radius:9px}header h1{font-size:18px;margin:0}
+main{max-width:760px;margin:auto;padding:12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #dde;display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;border:0;background:none;padding:8px 2px;font-size:11px;color:var(--m)}nav button b{display:block;font-size:20px}
+nav button.on{color:var(--n);font-weight:600}
+.card{background:var(--c);border-radius:14px;padding:12px 14px;margin:10px 0;box-shadow:0 1px 3px #0001}
+.sos{background:var(--r);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font-size:28px;font-weight:700;border-radius:18px;padding:18px;text-decoration:none;margin:8px 0}
+.sos small{font-size:14px;font-weight:400;display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.num{display:block;background:#fff;border:2px solid var(--n);border-radius:12px;padding:8px;text-align:center;color:var(--n);text-decoration:none}
+.num b{font-size:22px;display:block}
+a.tel{display:inline-block;background:var(--n);color:#fff;border-radius:999px;padding:5px 12px;margin:4px 6px 0 0;text-decoration:none;font-size:14px}
+a.map{background:#fff;color:var(--n);border:1px solid var(--n)}
+.tag{display:inline-block;font-size:12px;border-radius:6px;padding:1px 7px;margin:2px 4px 2px 0;background:#E8F5F1;color:var(--n)}
+.tag.r{background:#fde4dc;color:#b33a17}
+.km{float:right;font-weight:700;color:var(--r)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0}
+.chips button,select{border:1px solid var(--n);background:#fff;color:var(--n);border-radius:999px;padding:5px 12px;font-size:14px;white-space:nowrap}
+.chips button.on{background:var(--n);color:#fff}
+details{background:#fff;border-radius:14px;margin:8px 0;box-shadow:0 1px 3px #0001}
+summary{padding:12px 14px;font-weight:600;cursor:pointer;list-style:none}summary::after{content:"＋";float:right;color:var(--m)}
+details[open] summary::after{content:"－"}
+details>div{padding:0 14px 12px}details h4{margin:10px 0 2px;color:var(--n);font-size:14px}
+details ul{margin:2px 0;padding-left:20px}
+.warn{border-left:4px solid var(--r);background:#fff5f2}
+.note{font-size:13px;color:var(--m)}
+h2{font-size:17px;color:var(--n);margin:16px 0 4px}
+</style></head><body>
+<header><img src="icon-180.png" alt=""><h1>Sức khoẻ nhà mình · Ocean Park</h1></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+// Gốc khoảng cách: Vinhomes Ocean Park 1 (OSM). Khoảng cách = đường chim bay, đường thật thường dài hơn 1,2–1,5 lần.
+const HOME={lat:20.99426,lon:105.94848,ten:"Vinhomes Ocean Park 1"};
+// Nguồn: trang chính thức từng cơ sở + cudan24h/homesmarket (đối chiếu 12/2026). Toạ độ: OpenStreetMap.
+const CS=[
+{ten:"Phòng khám ĐKQT Vinmec Ocean Park",loai:"pk",tag:["nhi"],dc:"Tầng 1 toà Hải Âu, KĐT Vinhomes Ocean Park 1, xã Gia Lâm",tel:["024 3975 1800"],gio:"T2–T6 8:00–12:00, 13:00–17:00; sáng T7. KHÔNG cấp cứu 24/7.",lat:20.99084,lon:105.95557,gc:"Nội, nhi, xét nghiệm, siêu âm, lấy máu tại nhà. Đặt lịch qua app MyVinmec."},
+{ten:"Nhà thuốc Long Châu (toà S1.09 và S2.08)",loai:"thuoc",tag:[],dc:"S1.09: căn 01S03 cạnh VPBank · S2.08: cạnh Biomart",tel:[],gio:"Thường 6:00–23:00, gọi hỏi trước khi đi tối.",lat:20.9935,lon:105.9445,gc:"Trong khu OP1. Toạ độ gần đúng."},
+{ten:"Bệnh viện Đa khoa Gia Lâm",loai:"bv",tag:["cc","bhyt","nhi"],dc:"Khu đô thị mới Trâu Quỳ (phố Đoàn Quang Dung), xã Gia Lâm",tel:["0968 059 536"],gio:"Cấp cứu 24/7",lat:21.00941,lon:105.94398,gc:"Bệnh viện công gần nhất. Vết thương cần khâu, tai nạn nhẹ, khám BHYT."},
+{ten:"BV ĐKQT Vinmec Ocean Park 2",loai:"bv",tag:["cc","nhi"],dc:"KĐT Vinhomes Ocean Park 2 (The Empire), xã Nghĩa Trụ, Hưng Yên",tel:["024 3975 1800"],gio:"Khám 8:00–17:00; cấp cứu 24/7 (gọi xác nhận trước)",lat:20.93886,lon:105.99081,gc:"Khai trương 01/03/2026, 114 giường, MRI 3T, CT. Mạnh chấn thương chỉnh hình, cơ xương khớp."},
+{ten:"Phòng khám Hồng Ngọc Savico",loai:"pk",tag:[],dc:"Tầng 3 toà B Savico Megamall, 7–9 Nguyễn Văn Linh, Long Biên",tel:["0911 908 856"],gio:"Giờ hành chính, gọi hỏi",lat:21.05081,lon:105.89327,gc:""},
+{ten:"Bệnh viện Đa khoa Tâm Anh Hà Nội",loai:"bv",tag:["cc","dq","nhi","gia"],dc:"108 Hoàng Như Tiếp, P. Bồ Đề (Long Biên cũ)",tel:["1800 6858"],gio:"Cấp cứu 24/7; khám 7:00–16:00",lat:21.04057,lon:105.87692,gc:"Tư nhân lớn, có cấp cứu đột quỵ, tim mạch."},
+{ten:"Bệnh viện Đa khoa Đức Giang",loai:"bv",tag:["cc","dq","bhyt","gia"],dc:"54 Trường Lâm, P. Việt Hưng (Long Biên cũ)",tel:["024 3652 3299","0916 064 115"],gio:"Cấp cứu 24/7 · 0916 064 115 = cấp cứu ngoại viện",lat:21.06143,lon:105.8984,gc:"Bệnh viện công hạng I, có Đơn vị đột quỵ, hồi sức tích cực. Nơi nên đến khi nghi đột quỵ/nhồi máu cơ tim."},
+{ten:"BV ĐKQT Vinmec Times City",loai:"bv",tag:["cc","dq","nhi","gia"],dc:"458 Minh Khai, P. Vĩnh Tuy",tel:["024 3974 3556"],gio:"Cấp cứu 24/7, cấp cứu nhi",lat:20.99382,lon:105.8672,gc:"Tuyến cuối hệ thống Vinmec."},
+{ten:"Bệnh viện Thanh Nhàn",loai:"bv",tag:["cc","dq","bhyt","gia"],dc:"42 Thanh Nhàn, P. Bạch Mai",tel:["024 3971 4363","0911 224 099"],gio:"Cấp cứu 24/7 · 0911 224 099 = Đơn nguyên đột quỵ",lat:21.00388,lon:105.85932,gc:""},
+{ten:"Bệnh viện Lão khoa Trung ương",loai:"bv",tag:["gia","bhyt"],dc:"1A Phương Mai, P. Kim Liên",tel:["024 3576 4558"],gio:"Giờ hành chính",lat:21.00363,lon:105.83959,gc:"Chuyên người cao tuổi: sa sút trí tuệ, Parkinson, loãng xương, đa bệnh."},
+{ten:"Bệnh viện Bạch Mai",loai:"bv",tag:["cc","dq","bhyt","gia"],dc:"78 Giải Phóng, P. Kim Liên",tel:["1900 888 866","0869 587 705"],gio:"Cấp cứu 24/7 · 0869 587 705 = Trung tâm Chống độc",lat:21.00182,lon:105.83967,gc:"Tuyến cuối: Trung tâm Đột quỵ, Chống độc, Tim mạch."},
+{ten:"Bệnh viện Nhi Trung ương",loai:"bv",tag:["cc","nhi","bhyt"],dc:"18/879 La Thành, P. Láng",tel:["1900 866 615"],gio:"Khám & cấp cứu 24/24",lat:21.02454,lon:105.80813,gc:"Tuyến cuối chuyên nhi."}];
+const LOAI={bv:"Bệnh viện",pk:"Phòng khám",thuoc:"Nhà thuốc"},TAG={cc:["Cấp cứu 24/7","r"],dq:["Đột quỵ","r"],nhi:["Nhi",""],gia:["Người già",""],bhyt:["BHYT",""]};
+const LOC=[["all","Tất cả"],["cc","Cấp cứu 24/7"],["dq","Đột quỵ"],["nhi","Trẻ em"],["gia","Người già"],["pk","Phòng khám"],["thuoc","Nhà thuốc"]];
+
+// Nội dung: [tiêu đề, {mục: [ý]}, cảnh báo?]
+const BENH=[
+["🧠 Đột quỵ (tai biến mạch máu não)",{"Nhận biết nhanh – BE FAST":["B (Balance): đột ngột mất thăng bằng, chóng mặt, đi loạng choạng","E (Eyes): mờ/mất thị lực 1 hoặc 2 mắt","F (Face): méo miệng, nhân trung lệch khi cười","A (Arm): yếu/tê 1 tay hoặc 1 chân, giơ 2 tay lên 1 tay rơi xuống","S (Speech): nói khó, nói ngọng, không hiểu lời","T (Time): GỌI 115 NGAY, ghi lại giờ bắt đầu triệu chứng"],"Làm ngay":["Gọi 115, nói rõ “nghi đột quỵ”","Để nằm nghiêng an toàn, đầu cao ~30°, nới lỏng quần áo","Ghi giờ phát hiện/giờ cuối cùng còn bình thường — quyết định được dùng thuốc tiêu huyết khối (tốt nhất trong 4,5 giờ đầu)","Đưa tới viện có đơn vị đột quỵ: Đức Giang, Tâm Anh, Thanh Nhàn, Bạch Mai, Vinmec Times City"],"TUYỆT ĐỐI KHÔNG":["Không cạo gió, chích máu đầu ngón tay, bấm huyệt","Không cho ăn uống, uống thuốc (kể cả An cung, thuốc hạ áp)","Không chờ “xem có đỡ không” — triệu chứng thoáng qua (TIA) vẫn phải đi viện"],"Phòng ngừa":["Kiểm soát huyết áp < 130/80 (theo chỉ định bác sĩ)","Bỏ thuốc lá, hạn chế rượu bia, ăn nhạt","Kiểm soát tiểu đường, mỡ máu; tầm soát rung nhĩ ở người > 65 tuổi","Mùa lạnh: giữ ấm, không tắm khuya, không ra gió đột ngột"]},1],
+["❤️ Nhồi máu cơ tim",{"Dấu hiệu":["Đau/thắt/nặng ngực giữa > 20 phút, lan tay trái, hàm, lưng","Vã mồ hôi, khó thở, buồn nôn, choáng","Người già, tiểu đường: có thể chỉ mệt lả, khó thở, đau thượng vị"],"Làm ngay":["Gọi 115, cho ngồi nghỉ tư thế nửa nằm","Nếu ngừng thở, không bắt được mạch: ép tim 100–120 lần/phút giữa ngực đến khi có người hỗ trợ"]},1],
+["🩸 Tăng huyết áp",{"Biết gì":["Huyết áp ≥ 140/90 nhiều lần là tăng huyết áp; thường không triệu chứng","Đo đúng: ngồi nghỉ 5 phút, tay ngang tim, đo 2 lần cách 1 phút"],"Khi nào đi viện ngay":["HA ≥ 180/110 kèm đau đầu dữ dội, đau ngực, khó thở, nhìn mờ, yếu tay chân"],"Duy trì":["Uống thuốc đều, không tự ngừng khi thấy HA bình thường","Muối < 5 g/ngày, vận động 30 phút/ngày"]}],
+["🍬 Tiểu đường – hạ đường huyết",{"Hạ đường huyết":["Run, vã mồ hôi, đói cồn cào, lú lẫn","Còn tỉnh: cho 15 g đường nhanh (3 viên đường/½ cốc nước ngọt), 15 phút sau đo lại","Lơ mơ, không nuốt được: KHÔNG đổ vào miệng, gọi 115"],"Tăng đường huyết":["Khát nhiều, tiểu nhiều, mệt, hơi thở mùi trái cây → đi viện"]}],
+["🤧 Cảm cúm, sốt, viêm họng",{"Ở nhà":["Nghỉ, uống đủ nước, ăn lỏng dễ tiêu","Hạ sốt paracetamol 10–15 mg/kg/lần, cách ≥ 4–6 giờ, tối đa 4 lần/ngày (người lớn ≤ 3–4 g/ngày)","Không tự dùng kháng sinh"],"Đi khám khi":["Sốt > 3 ngày, khó thở, đau ngực, li bì","Người già, người bệnh nền, phụ nữ có thai: khám sớm hơn"]}],
+["🤢 Tiêu chảy, ngộ độc thực phẩm",{"Xử trí":["Bù nước bằng ORS (Oresol) pha đúng tỉ lệ ghi trên gói","Không tự dùng thuốc cầm tiêu chảy cho trẻ nhỏ"],"Đi viện khi":["Nôn liên tục không uống được, phân có máu, sốt cao","Mắt trũng, môi khô, tiểu ít, li bì (mất nước)","Nghi nuốt hoá chất/thuốc: gọi 115 hoặc Chống độc Bạch Mai 0869 587 705, mang theo vỏ chai"]}],
+["🐝 Dị ứng – sốc phản vệ",{"Dấu hiệu nguy hiểm":["Mẩn ngứa lan nhanh + khó thở, khò khè, phù môi lưỡi, tụt huyết áp, choáng","Thường xảy ra vài phút sau ăn/uống thuốc/côn trùng đốt"],"Làm ngay":["Gọi 115, cho nằm, kê chân cao (khó thở thì ngồi)","Người có bút tiêm adrenaline: tiêm mặt ngoài đùi ngay"]},1],
+["🌬️ Hen, viêm phế quản, viêm phổi",{"Đi viện khi":["Thở nhanh, rút lõm lồng ngực, môi tím, nói không thành câu","Dùng thuốc cắt cơn không đỡ sau 20 phút"]}],
+["🦴 Đau lưng, cơ xương khớp",{"Gợi ý":["Đau cấp: nghỉ ngắn 1–2 ngày rồi vận động nhẹ, chườm ấm","Đi khám nếu tê yếu chân, rối loạn tiểu tiện, đau sau ngã, sốt kèm đau lưng","Gần nhà: Vinmec Ocean Park 2 mạnh cơ xương khớp – phục hồi chức năng"]}],
+["🔥 Bỏng, vết thương, chảy máu cam",{"Bỏng":["Xả nước mát (không phải nước đá) 15–20 phút; không bôi kem đánh răng, nước mắm","Bỏng rộng hơn lòng bàn tay, bỏng mặt/sinh dục, trẻ nhỏ: đi viện"],"Vết thương":["Ép chặt bằng gạc sạch 10 phút để cầm máu; vết hở sâu > 1 cm cần khâu (BV Gia Lâm gần nhất)"],"Chảy máu cam":["Ngồi cúi người về trước, bóp cánh mũi 10 phút; không ngửa đầu"]}]];
+
+const TRE=[
+["🚨 Dấu hiệu phải đi viện NGAY",{"":["Trẻ < 3 tháng sốt ≥ 38°C","Co giật, li bì khó đánh thức, quấy khóc không dỗ được","Thở nhanh, rút lõm ngực, môi tím, ngừng thở","Nôn tất cả mọi thứ, không bú/uống được","Ban xuất huyết (ấn không mất), thóp phồng, cổ cứng","Mất nước: mắt trũng, không có nước mắt, > 6–8 giờ không tiểu"]},1],
+["🌡️ Sốt",{"Hạ sốt":["Paracetamol 10–15 mg/kg/lần khi ≥ 38,5°C, cách 4–6 giờ, tối đa 4 lần/ngày","Ibuprofen chỉ dùng cho trẻ > 6 tháng, theo hướng dẫn bác sĩ","Mặc thoáng, lau nước ấm; không ủ ấm, không lau cồn/nước đá","Không dùng aspirin cho trẻ"],"Theo dõi":["Ghi nhiệt độ, giờ uống thuốc vào điện thoại","Sốt > 2 ngày ở trẻ < 2 tuổi, > 3 ngày ở trẻ lớn: đi khám"]}],
+["⚡ Co giật do sốt",{"Làm ngay":["Đặt trẻ nằm nghiêng trên mặt phẳng, dẹp đồ cứng xung quanh","Bấm giờ cơn giật; quá 5 phút gọi 115","KHÔNG nhét gì vào miệng, không giữ chặt tay chân, không cho uống khi đang giật","Sau cơn: đưa đi khám dù trẻ đã tỉnh"]},1],
+["🍬 Hóc dị vật",{"Trẻ < 1 tuổi":["Úp sấp trên cẳng tay, đầu thấp: vỗ lưng 5 lần giữa 2 bả vai","Lật ngửa: ấn ngực 5 lần (2 ngón tay giữa ngực). Lặp lại, gọi 115"],"Trẻ > 1 tuổi":["Nghiệm pháp Heimlich: đứng sau, nắm tay đặt trên rốn, giật mạnh vào trong-lên trên 5 lần","Trẻ ho được: để trẻ tự ho, không móc họng"],"Phòng":["Không cho trẻ < 4 tuổi ăn hạt nguyên, thạch, nho nguyên quả","Cất pin cúc áo, nam châm, đồ chơi nhỏ"]},1],
+["💧 Tiêu chảy, nôn",{"":["Oresol pha đúng tỉ lệ, cho uống từng thìa nhỏ","Vẫn cho bú/ăn bình thường; bổ sung kẽm theo chỉ định","Không tự dùng thuốc cầm tiêu chảy, kháng sinh"]}],
+["🤧 Ho, sổ mũi, viêm tai",{"":["Rửa mũi nước muối sinh lý, cho uống ấm","Thở nhanh (trẻ 2–12 tháng ≥ 50 lần/phút; 1–5 tuổi ≥ 40 lần/phút) → khám ngay","Kéo tai, chảy dịch tai, sốt: khám tai mũi họng"]}],
+["💉 Lịch tiêm chủng cơ bản",{"Mốc chính":["Sơ sinh: Viêm gan B, Lao (BCG)","2–3–4 tháng: 6 trong 1 (hoặc 5 trong 1 + bại liệt), Rota (uống), Phế cầu","6 tháng: Cúm (2 mũi lần đầu, sau đó mỗi năm 1 mũi)","9–12 tháng: Sởi/MMR, Viêm não Nhật Bản, Thuỷ đậu, Viêm gan A","18–24 tháng: nhắc 6 trong 1, MMR, Viêm não Nhật Bản","Lưu sổ tiêm & lịch hẹn; hỏi bác sĩ nhi để cá nhân hoá (Vinmec OP1 có tiêm)"]}],
+["🏠 An toàn tại nhà",{"":["Chặn cửa sổ, ban công, chấn song < 10 cm (chung cư cao tầng)","Khoá tủ thuốc, hoá chất tẩy rửa; không đựng hoá chất trong chai nước","Trẻ không ở một mình gần nước (chậu, bể, bồn tắm) — đuối nước chỉ cần 2,5 cm nước","Bịt ổ điện, cố định tủ/tivi vào tường"]}],
+["🧰 Tủ thuốc cho trẻ (gợi ý)",{"":["Nhiệt kế điện tử, paracetamol dạng siro/đặt hậu môn đúng cân nặng","Oresol, nước muối sinh lý 0,9%, dụng cụ hút mũi","Băng gạc, cồn sát khuẩn/povidone, băng cá nhân","Bảng ghi cân nặng & liều thuốc dán trong tủ"]}],
+["🥦 Dinh dưỡng – giấc ngủ – màn hình",{"":["Bú mẹ hoàn toàn 6 tháng đầu, ăn dặm từ tháng thứ 6","Ngủ: 1–2 tuổi 11–14 giờ; 3–5 tuổi 10–13 giờ; 6–12 tuổi 9–12 giờ/ngày","Màn hình: < 2 tuổi tránh; 2–5 tuổi ≤ 1 giờ/ngày có người lớn xem cùng","Khám định kỳ, đo chiều cao cân nặng 3–6 tháng/lần"]}]];
+
+const GIA=[
+["🚨 Dấu hiệu phải đi viện NGAY",{"":["Dấu hiệu đột quỵ BE FAST (xem tab Bệnh)","Đau ngực, khó thở, ngất","Lú lẫn đột ngột (có thể do nhiễm trùng, hạ đường huyết, mất nước)","Ngã đập đầu khi đang uống thuốc chống đông","Sốt kèm mệt lả, ăn uống kém hẳn"]},1],
+["🦯 Phòng té ngã",{"":["Đèn ngủ lối đi phòng ngủ–nhà vệ sinh; thảm chống trượt, tay vịn nhà tắm","Dép đế bám, không đi tất trơn; dọn dây điện, đồ trên sàn","Đứng dậy từ từ (ngồi 1 phút trước khi đứng) — tránh hạ huyết áp tư thế","Khám mắt mỗi năm; tập thăng bằng (dưỡng sinh, đi bộ)"],"Khi bị ngã":["Không vội đỡ dậy: hỏi đau ở đâu, có cử động được không","Nghi gãy xương hông (đau háng, chân ngắn/xoay ngoài), đập đầu: gọi 115"]}],
+["💊 Quản lý thuốc",{"":["Hộp chia thuốc theo ngày/buổi; đặt báo thức","Danh sách thuốc đang dùng (tên, liều, giờ) chụp lưu điện thoại, mang khi đi khám","Không tự mua thêm thuốc giảm đau, thuốc ngủ, thuốc “bổ” không rõ nguồn","Rà soát toàn bộ thuốc với bác sĩ 6 tháng/lần"]}],
+["🩺 Theo dõi định kỳ",{"Tại nhà":["Huyết áp sáng–tối, ghi sổ; đường huyết nếu tiểu đường","Cân nặng hàng tháng (sụt > 5% trong 6 tháng là bất thường)"],"Khám":["Khám tổng quát 6–12 tháng/lần: máu, mỡ máu, đường, chức năng gan thận","Mắt, răng, thính lực mỗi năm; đo loãng xương; tầm soát ung thư theo tuổi"]}],
+["💉 Tiêm phòng người lớn tuổi",{"":["Cúm mỗi năm (trước mùa lạnh)","Phế cầu (phòng viêm phổi)","Zona thần kinh, Uốn ván nhắc lại 10 năm/lần — hỏi bác sĩ"]}],
+["🥣 Dinh dưỡng – vận động",{"":["Đủ đạm (cá, trứng, đậu, sữa) mỗi bữa để giữ cơ","Uống 1,5–2 lít nước/ngày (trừ khi bác sĩ hạn chế) — người già ít thấy khát","Ăn nhạt, ít đường; chia bữa nhỏ nếu ăn kém","Đi bộ 30 phút/ngày, tập sức cơ 2 buổi/tuần"]}],
+["🧠 Trí nhớ – tinh thần",{"Dấu hiệu sa sút trí tuệ":["Quên việc vừa xảy ra, hỏi lặp lại, lạc đường quen","Thay đổi tính cách, bỏ sở thích → khám BV Lão khoa TW"],"Hỗ trợ":["Trò chuyện, đọc, chơi cờ, gặp bạn bè hằng ngày","Để ý trầm cảm: buồn bã, mất ngủ, chán ăn kéo dài > 2 tuần"]}],
+["❄️ Mùa lạnh",{"":["Giữ ấm đầu, cổ, ngực, bàn chân; mặc ấm khi dậy đêm đi vệ sinh","Không tắm khuya, tắm nước ấm ở phòng kín gió","Sáng dậy nằm vận động tay chân vài phút rồi mới ngồi dậy","Đây là mùa đột quỵ, nhồi máu cơ tim tăng cao"]}],
+["📋 Thẻ thông tin khẩn cấp",{"Nên chuẩn bị sẵn":["Họ tên, năm sinh, nhóm máu, bệnh nền, dị ứng","Thuốc đang dùng; số thẻ BHYT/CCCD","Số người thân; bệnh viện hay khám","Dán cạnh tủ lạnh + chụp lưu điện thoại"]}]];
+
+const $=s=>document.querySelector(s);let tab="sos",loc="all",asc=true,me=null;
+const km=(a,b)=>{const r=Math.PI/180,d=Math.sin((b.lat-a.lat)*r/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lon-a.lon)*r/2)**2;return 12742*Math.asin(Math.sqrt(d))};
+const tel=n=>`<a class="tel" href="tel:${n.replace(/ /g,'')}">📞 ${n}</a>`;
+const map=c=>`<a class="tel map" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lon}">🗺️ Chỉ đường</a>`;
+const acc=a=>a.map(([t,o,w])=>`<details class="${w?'warn':''}"><summary>${t}</summary><div>${Object.entries(o).map(([h,l])=>(h?`<h4>${h}</h4>`:"")+`<ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul>`).join("")}</div></details>`).join("")+`<p class="note">Thông tin tham khảo, không thay thế chẩn đoán của bác sĩ. Liều thuốc trẻ em luôn tính theo cân nặng và hỏi bác sĩ/dược sĩ.</p>`;
+const V={
+sos:()=>`<a class="sos" href="tel:115">🚑 115<small>Cấp cứu – xe cứu thương</small></a>
+<div class="grid">
+<a class="num" href="tel:113"><b>113</b>Công an</a><a class="num" href="tel:114"><b>114</b>Cứu hoả</a>
+<a class="num" href="tel:112"><b>112</b>Cứu nạn</a><a class="num" href="tel:0869587705"><b style="font-size:16px">0869 587 705</b>Chống độc Bạch Mai</a></div>
+<div class="card"><b>Khi gọi 115, nói rõ:</b><ul><li>“Vinhomes Ocean Park <b>1</b>, xã Gia Lâm, Hà Nội” + phân khu, toà, cổng gần nhất (tên Hải Âu/Sao Biển/San Hô/Ngọc Trai trùng với OP2 ở Hưng Yên)</li><li>Người bệnh: tuổi, triệu chứng, giờ bắt đầu, còn tỉnh/thở không</li><li>Số điện thoại giữ máy; nhờ bảo vệ ra cổng đón xe, giữ thang máy</li><li>Tai nạn giao thông, có yếu tố an ninh: báo 113 rồi 115</li></ul></div>
+<h2>Đi đâu theo tình huống</h2>
+<div class="card warn"><b>🧠 Nghi đột quỵ / đau ngực</b><br>Gọi 115. Tự đi: <b>BV Đức Giang</b> (~11 km, 15–20 phút đêm) hoặc <b>Tâm Anh</b>.<br>${tel("024 3652 3299")}${tel("1800 6858")}</div>
+<div class="card"><b>👶 Trẻ sốt cao, co giật ban đêm</b><br><b>Vinmec Ocean Park 2</b> (cấp cứu nhi, ~7 km) hoặc <b>BV Gia Lâm</b>.<br>${tel("024 3975 1800")}${tel("0968 059 536")}</div>
+<div class="card"><b>🩹 Vết thương cần khâu, tai nạn nhẹ</b><br><b>BV Đa khoa Gia Lâm</b> — gần nhất (~2 km), cấp cứu 24/7, BHYT.<br>${tel("0968 059 536")}</div>
+<div class="card"><b>☠️ Uống nhầm thuốc/hoá chất</b><br>Gọi Chống độc Bạch Mai để được hướng dẫn; mang vỏ chai khi đi viện. Không tự gây nôn.<br>${tel("0869 587 705")}</div>
+<div class="card"><b>🤒 Ốm thường, giờ hành chính</b><br>Phòng khám <b>Vinmec Ocean Park</b> toà Hải Âu (T2–T6, sáng T7).<br>${tel("024 3975 1800")}</div>`,
+cs:()=>{const o=me||HOME;let l=CS.map(c=>({...c,d:km(o,c)})).filter(c=>loc=="all"||c.loai==loc||c.tag.includes(loc)).sort((a,b)=>asc?a.d-b.d:b.d-a.d);
+return `<div class="chips">${LOC.map(([k,t])=>`<button class="${loc==k?'on':''}" onclick="loc='${k}';draw()">${t}</button>`).join("")}</div>
+<div class="chips"><button onclick="asc=!asc;draw()">${asc?"↑ Gần → xa":"↓ Xa → gần"}</button><button class="${me?'on':''}" onclick="gps()">📍 ${me?"Theo vị trí hiện tại":"Dùng vị trí của tôi"}</button></div>
+<p class="note">Tính từ ${me?"vị trí hiện tại":HOME.ten}, đường chim bay — đường đi thật dài hơn ~1,3 lần.</p>`+
+l.map(c=>`<div class="card"><span class="km">${c.d.toFixed(1)} km</span><b>${c.ten}</b><br><span class="tag">${LOAI[c.loai]}</span>${c.tag.map(t=>`<span class="tag ${TAG[t][1]}">${TAG[t][0]}</span>`).join("")}<br>📍 ${c.dc}<br>🕒 ${c.gio}${c.gc?`<br><span class="note">${c.gc}</span>`:""}<br>${c.tel.map(tel).join("")}${map(c)}</div>`).join("")+`<p class="note">Số điện thoại, giờ làm việc lấy từ trang chính thức (đối chiếu 12/2026) — gọi xác nhận trước khi đi.</p>`},
+benh:()=>acc(BENH),tre:()=>acc(TRE),gia:()=>acc(GIA)};
+const TABS=[["sos","🚑","Cấp cứu"],["cs","🏥","Cơ sở y tế"],["benh","🩺","Bệnh"],["tre","👶","Trẻ nhỏ"],["gia","👵","Người già"]];
+function gps(){if(me){me=null;return draw()}navigator.geolocation.getCurrentPosition(p=>{me={lat:p.coords.latitude,lon:p.coords.longitude};draw()},()=>alert("Không lấy được vị trí — đang dùng Ocean Park 1"))}
+function draw(){$("#app").innerHTML=V[tab]();$("#nav").innerHTML=TABS.map(([k,i,t])=>`<button class="${tab==k?'on':''}" onclick="tab='${k}';scrollTo(0,0);draw()"><b>${i}</b>${t}</button>`).join("")}
+draw();
+</script></body></html>
